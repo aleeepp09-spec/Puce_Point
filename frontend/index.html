@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUCE-Point</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="encabezado">
+    <h1>PUCE-Point</h1>
+    <p>Gestión de almuerzos, pedidos y mesas del bar de la PUCE</p>
+
+    <div id="sesion">No has iniciado sesión</div>
+    <button id="cerrarSesion" type="button" hidden>
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main>
+    <!-- INICIO DE SESIÓN -->
+    <section class="panel" id="loginPanel">
+      <h2>Iniciar sesión</h2>
+      <p class="texto-intro">Ingresa a PUCE-Point para consultar almuerzos, pedidos y reservas.</p>
+
+      <form id="loginForm">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" required>
+
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" required>
+
+        <button type="submit" class="boton-principal">Ingresar</button>
+      </form>
+
+      <p id="mensajeLogin" class="mensaje"></p>
+
+      <div class="separador-formularios"></div>
+      <h3>¿Eres estudiante y todavía no tienes cuenta?</h3>
+      <p>Regístrate con tu correo institucional terminado en <strong>@pucesm.edu.ec</strong>.</p>
+
+      <form id="registroEstudianteForm">
+        <label for="nombreRegistro">Nombre completo</label>
+        <input type="text" id="nombreRegistro" maxlength="100" required>
+
+        <label for="correoRegistro">Correo institucional</label>
+        <input type="email" id="correoRegistro" placeholder="usuario@pucesm.edu.ec" required>
+
+        <label for="passwordRegistro">Crear contraseña</label>
+        <input type="password" id="passwordRegistro" minlength="8" required>
+
+        <label for="confirmarPasswordRegistro">Confirmar contraseña</label>
+        <input type="password" id="confirmarPasswordRegistro" minlength="8" required>
+
+        <button type="submit" class="boton-principal boton-secundario">Crear cuenta de estudiante</button>
+      </form>
+      <p id="mensajeRegistro" class="mensaje" aria-live="polite"></p>
+    </section>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="navegacion" id="navegacionPrincipal" hidden>
+      <button type="button" id="btnAlmuerzos" class="boton-nav activo">
+        Almuerzos
+      </button>
+
+      <button type="button" id="btnMesas" class="boton-nav">
+        Mesas
+      </button>
+    </nav>
+
+    <!-- VISTA DE ALMUERZOS -->
+    <div id="vistaAlmuerzos">
+
+      <section class="panel">
+        <h2>Menú de almuerzos</h2>
+
+        <label for="fechaMenu">Selecciona una fecha</label>
+        <input type="date" id="fechaMenu">
+
+        <button type="button" id="cargarAlmuerzos">
+          Consultar menú
+        </button>
+
+        <div id="listaAlmuerzos"></div>
+      </section>
+
+      <section class="panel" id="adminPanel" hidden>
+        <h2>Publicar almuerzo</h2>
+
+        <form id="almuerzoForm">
+          <label for="nombreAlmuerzo">Nombre del almuerzo</label>
+          <input type="text" id="nombreAlmuerzo" required>
+
+          <label for="descripcionAlmuerzo">Descripción</label>
+          <input type="text" id="descripcionAlmuerzo">
+
+          <label for="precioAlmuerzo">Precio</label>
+          <input
+            type="number"
+            id="precioAlmuerzo"
+            min="0"
+            step="0.01"
+            required
+          >
+
+          <label for="fechaDisponibilidad">Fecha del menú</label>
+          <input type="date" id="fechaDisponibilidad" required>
+
+          <button type="submit" class="boton-principal">Publicar almuerzo</button>
+        </form>
+
+        <p id="mensajeAlmuerzo" class="mensaje"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Realizar pedido</h2>
+
+        <form id="pedidoForm">
+          <label for="clienteNombre">Nombre del estudiante</label>
+          <input type="text" id="clienteNombre" required>
+
+          <label for="tipoPedido">Tipo de pedido</label>
+          <select id="tipoPedido" required>
+            <option value="digital">Digital</option>
+            <option value="presencial">Presencial</option>
+          </select>
+
+          <label for="almuerzoPedido">Almuerzo</label>
+          <select id="almuerzoPedido" required>
+            <option value="">Primero consulta el menú</option>
+          </select>
+
+          <label for="cantidadPedido">Cantidad</label>
+          <input
+            type="number"
+            id="cantidadPedido"
+            min="1"
+            value="1"
+            required
+          >
+
+          <button type="submit" class="boton-principal">Registrar pedido</button>
+        </form>
+
+        <p id="mensajePedido" class="mensaje"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Pedidos registrados</h2>
+
+        <button type="button" id="cargarPedidos">
+          Consultar pedidos
+        </button>
+
+        <div id="listaPedidos"></div>
+      </section>
+
+    </div>
+
+    <!-- VISTA DE MESAS -->
+    <div id="vistaMesas" hidden>
+
+      <section class="panel" id="panelMesasAdmin" hidden>
+        <h2>Estado de las mesas</h2>
+        <p>Consulta las 8 mesas del bar y revisa cuáles tienen una reserva y cuáles están disponibles.</p>
+        <button type="button" id="cargarMesasOcupadas" class="boton-principal">
+          Actualizar estado de las mesas
+        </button>
+        <p id="resumenMesasOcupadas" class="mensaje" aria-live="polite"></p>
+        <div id="listaMesasOcupadas"></div>
+      </section>
+
+      <section class="panel" id="panelReservaEstudiante">
+        <h2>Reservar una mesa</h2>
+        <p>Selecciona el día, el horario y la cantidad de personas. La reserva termina el mismo día.</p>
+
+        <form id="disponibilidadForm">
+          <label for="nombreReservante">Nombre de quien reserva</label>
+          <input
+            type="text"
+            id="nombreReservante"
+            maxlength="100"
+            placeholder="Escribe tu nombre"
+            required
+          >
+
+          <label for="fechaReserva">Día de la reserva</label>
+          <input type="date" id="fechaReserva" required>
+
+          <label for="horaInicioReserva">Hora de inicio</label>
+          <input type="time" id="horaInicioReserva" required>
+
+          <label for="horaFinReserva">Hora de finalización</label>
+          <input type="time" id="horaFinReserva" required>
+
+          <label for="cantidadPersonas">Cantidad de personas</label>
+          <input
+            type="number"
+            id="cantidadPersonas"
+            min="1"
+            value="1"
+            required
+          >
+
+          <button type="submit" id="consultarDisponibilidad" class="boton-principal">
+            Buscar mesas disponibles
+          </button>
+        </form>
+
+        <div id="mesasDisponibles"></div>
+        <p id="mensajeReserva" class="mensaje" aria-live="polite"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    PUCE-Point · Proyecto académico
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
