@@ -1,0 +1,501 @@
+
+openapi: 3.0.3
+
+info:
+  title: API PUCE-Point
+  version: 1.0.0
+  description: API para gestionar pedidos, almuerzos, mesas y reservas del bar de la PUCE.
+
+servers:
+  - url: http://localhost:3000
+    description: Servidor local
+
+tags:
+  - name: Autenticación
+  - name: Pedidos
+  - name: Mesas
+  - name: Reservas
+  - name: Almuerzos
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Datos inválidos
+
+    LoginRequest:
+      type: object
+      properties:
+        correo:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+      required:
+        - correo
+        - password
+
+    LoginResponse:
+      type: object
+      properties:
+        mensaje:
+          type: string
+        token:
+          type: string
+        usuario:
+          type: object
+          additionalProperties: true
+
+    RegistroEstudianteRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+        correo:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+      required:
+        - nombre
+        - correo
+        - password
+
+    DetallePedidoRequest:
+      type: object
+      properties:
+        almuerzoId:
+          type: integer
+          example: 1
+        cantidad:
+          type: integer
+          minimum: 1
+          example: 1
+      required:
+        - almuerzoId
+        - cantidad
+
+    RegistrarPedidoRequest:
+      type: object
+      properties:
+        clienteNombre:
+          type: string
+          example: Estudiante de prueba
+        tipoPedido:
+          type: string
+          enum:
+            - digital
+            - presencial
+        detalles:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/DetallePedidoRequest'
+      required:
+        - clienteNombre
+        - tipoPedido
+        - detalles
+
+    Pedido:
+      type: object
+      properties:
+        id:
+          type: integer
+        clienteNombre:
+          type: string
+        tipoPedido:
+          type: string
+        estado:
+          type: string
+        fechaCreacion:
+          type: string
+          format: date-time
+        detalles:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        total:
+          type: number
+
+    ReservaRequest:
+      type: object
+      properties:
+        mesaId:
+          type: integer
+          example: 1
+        cantidadPersonas:
+          type: integer
+          minimum: 1
+          example: 4
+        fechaInicio:
+          type: string
+          format: date-time
+          example: '2026-11-28T10:00:00'
+        fechaFin:
+          type: string
+          format: date-time
+          example: '2026-11-28T12:00:00'
+      required:
+        - mesaId
+        - cantidadPersonas
+        - fechaInicio
+        - fechaFin
+
+    Mesa:
+      type: object
+      properties:
+        id:
+          type: integer
+        numero:
+          type: integer
+        capacidad:
+          type: integer
+        activa:
+          type: boolean
+
+    Almuerzo:
+      type: object
+      description: Los campos deben coincidir con el modelo real de almuerzos.
+      additionalProperties: true
+
+paths:
+
+  /auth/login:
+    post:
+      tags:
+        - Autenticación
+      summary: Iniciar sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Inicio de sesión correcto y token generado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: Solicitud inválida.
+        '401':
+          description: Credenciales incorrectas.
+
+  /auth/registro-estudiante:
+    post:
+      tags:
+        - Autenticación
+      summary: Registrar estudiante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistroEstudianteRequest'
+      responses:
+        '201':
+          description: Estudiante registrado correctamente.
+        '400':
+          description: Datos inválidos.
+
+  /pedidos:
+    post:
+      tags:
+        - Pedidos
+      summary: Registrar pedido
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrarPedidoRequest'
+      responses:
+        '201':
+          description: Pedido registrado correctamente.
+        '400':
+          description: Datos inválidos o almuerzo no disponible.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Rol sin permiso.
+
+    get:
+      tags:
+        - Pedidos
+      summary: Consultar pedidos
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de pedidos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pedido'
+        '401':
+          description: Token ausente o inválido.
+
+  /pedidos/{id}:
+    get:
+      tags:
+        - Pedidos
+      summary: Consultar pedido por identificador
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Pedido encontrado.
+        '404':
+          description: Pedido no encontrado.
+
+  /pedidos/{id}/estado:
+    patch:
+      tags:
+        - Pedidos
+      summary: Actualizar estado de un pedido
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                estado:
+                  type: string
+                  example: preparado
+              required:
+                - estado
+      responses:
+        '200':
+          description: Estado actualizado.
+        '400':
+          description: Estado inválido.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Rol sin permiso.
+
+  /mesas:
+    get:
+      tags:
+        - Mesas
+      summary: Consultar todas las mesas (administrador)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Inventario de mesas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mesa'
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo administradores.
+
+  /mesas/ocupadas:
+    get:
+      tags:
+        - Mesas
+      summary: Consultar estado de ocupación de las mesas
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Resumen de mesas ocupadas y disponibles.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo administradores.
+
+  /mesas/disponibles:
+    get:
+      tags:
+        - Mesas
+      summary: Consultar mesas disponibles
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: fechaInicio
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: fechaFin
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: cantidadPersonas
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Mesas disponibles consultadas correctamente.
+        '400':
+          description: Rango de fechas o cantidad inválida.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo estudiantes.
+
+  /mesas/reservas:
+    post:
+      tags:
+        - Reservas
+      summary: Registrar reserva de mesa
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaRequest'
+      responses:
+        '201':
+          description: Reserva registrada correctamente.
+        '400':
+          description: Datos inválidos, capacidad excedida o conflicto de horario.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo estudiantes.
+
+    get:
+      tags:
+        - Reservas
+      summary: Consultar todas las reservas (administrador)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Historial de reservas.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo administradores.
+
+  /almuerzos:
+    get:
+      tags:
+        - Almuerzos
+      summary: Consultar almuerzos
+      responses:
+        '200':
+          description: Lista de almuerzos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Almuerzo'
+
+    post:
+      tags:
+        - Almuerzos
+      summary: Registrar almuerzo (administrador)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Almuerzo'
+      responses:
+        '201':
+          description: Almuerzo registrado.
+        '400':
+          description: Datos inválidos.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo administradores.
+
+  /almuerzos/{id}:
+    get:
+      tags:
+        - Almuerzos
+      summary: Consultar almuerzo por identificador
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Almuerzo encontrado.
+        '404':
+          description: Almuerzo no encontrado.
+
+    put:
+      tags:
+        - Almuerzos
+      summary: Actualizar almuerzo (administrador)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Almuerzo'
+      responses:
+        '200':
+          description: Almuerzo actualizado.
+        '400':
+          description: Datos inválidos.
+        '401':
+          description: Token ausente o inválido.
+        '403':
+          description: Solo administradores.
+        '404':
+          description: Almuerzo no encontrado.
