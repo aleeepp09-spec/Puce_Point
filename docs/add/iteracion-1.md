@@ -6,7 +6,7 @@
 
 - **Proyecto:** Sistema de gestión de pedidos, filas y mesas del bar de la PUCE (PUCE-Point)
 - **Integrante:** Lorena Alejandra Párraga Piguave 
-- **Repositorio y rama/commit:** https://github.com/aleeepp09-spec/Puce_Point.git — commit: `[PEGAR AQUÍ EL HASH DEL COMMIT]`
+- **Repositorio y rama/commit:** https://github.com/aleeepp09-spec/Puce_Point.git — commit: `02607443cc9ff299b8e6b3288c97816be86c78dc`
 - **Fecha:** 2026-12-15
 - **Iteración:** 1
 - **Módulo o elemento seleccionado:** Caso de uso `ReservarMesa` (capa de aplicación) y su colaboración con `PostgresReservaRepository`, del cual se extrae el módulo **Reservas con Validación de Capacidad**

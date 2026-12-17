@@ -4,12 +4,15 @@
   "description": "Sistema de gestion de pedidos, filas y mesas del bar de la PUCE",
   "type": "module",
   "scripts": {
-    "dev": "node src/server.js",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "admin:crear": "node scripts/crearAdministrador.js"
+  "dev": "node src/server.js",
+  "test": "vitest run",
+  "test:watch": "vitest",
+  "admin:crear": "node scripts/crearAdministrador.js",
+  "architecture:check": "depcruise src --validate",
+  "architecture:graph": "depcruise src --output-type dot > docs/dependency-graph.dot"
   },
   "devDependencies": {
+    "dependency-cruiser": "^17.4.3",
     "supertest": "^7.3.2",
     "vitest": "^3.2.7"
   },
