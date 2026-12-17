@@ -1,0 +1,70 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    subgraph "cluster_src" {label="src" "src/app.js" [label=<app.js> tooltip="app.js" URL="src/app.js" ] }
+    "src/app.js" -> "src/persistence/almuerzoRepository.js"
+    "src/app.js" -> "src/persistence/connection.js"
+    "src/app.js" -> "src/persistence/mesaRepository.js"
+    "src/app.js" -> "src/persistence/pedidoRepository.js"
+    "src/app.js" -> "src/persistence/reservaRepository.js"
+    "src/app.js" -> "src/persistence/usuarioRepository.js"
+    "src/app.js" -> "src/presentation/almuerzoController.js"
+    "src/app.js" -> "src/presentation/authController.js"
+    "src/app.js" -> "src/presentation/mesaController.js"
+    "src/app.js" -> "src/presentation/pedidoController.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/actualizarAlmuerzo.js" [label=<actualizarAlmuerzo.js> tooltip="actualizarAlmuerzo.js" URL="src/application/actualizarAlmuerzo.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/consultarAlmuerzo.js" [label=<consultarAlmuerzo.js> tooltip="consultarAlmuerzo.js" URL="src/application/consultarAlmuerzo.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/consultarMesas.js" [label=<consultarMesas.js> tooltip="consultarMesas.js" URL="src/application/consultarMesas.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/consultarPedido.js" [label=<consultarPedido.js> tooltip="consultarPedido.js" URL="src/application/consultarPedido.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/gestionarPedido.js" [label=<gestionarPedido.js> tooltip="gestionarPedido.js" URL="src/application/gestionarPedido.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/iniciarSesion.js" [label=<iniciarSesion.js> tooltip="iniciarSesion.js" URL="src/application/iniciarSesion.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/registrarAlmuerzo.js" [label=<registrarAlmuerzo.js> tooltip="registrarAlmuerzo.js" URL="src/application/registrarAlmuerzo.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/registrarEstudiante.js" [label=<registrarEstudiante.js> tooltip="registrarEstudiante.js" URL="src/application/registrarEstudiante.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/registrarPedido.js" [label=<registrarPedido.js> tooltip="registrarPedido.js" URL="src/application/registrarPedido.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/reservarMesa.js" [label=<reservarMesa.js> tooltip="reservarMesa.js" URL="src/application/reservarMesa.js" ] } }
+    "src/application/reservarMesa.js" -> "src/domain/reservaMesa.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/almuerzo.js" [label=<almuerzo.js> tooltip="almuerzo.js" URL="src/domain/almuerzo.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/mesa.js" [label=<mesa.js> tooltip="mesa.js" URL="src/domain/mesa.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/pedido.js" [label=<pedido.js> tooltip="pedido.js" URL="src/domain/pedido.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/domain" {label="domain" "src/domain/reservaMesa.js" [label=<reservaMesa.js> tooltip="reservaMesa.js" URL="src/domain/reservaMesa.js" ] } }
+    subgraph "cluster_src" {label="src" "src/index.js" [label=<index.js> tooltip="index.js" URL="src/index.js" ] }
+    "src/index.js" -> "src/persistence/connection.js"
+    "src/index.js" -> "src/persistence/mesaRepository.js"
+    "src/index.js" -> "src/persistence/pedidoRepository.js"
+    "src/index.js" -> "src/persistence/reservaRepository.js"
+    "src/index.js" -> "src/presentation/mesaController.js"
+    "src/index.js" -> "src/presentation/pedidoController.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/almuerzoRepository.js" [label=<almuerzoRepository.js> tooltip="almuerzoRepository.js" URL="src/persistence/almuerzoRepository.js" ] } }
+    "src/persistence/almuerzoRepository.js" -> "src/domain/almuerzo.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/connection.js" [label=<connection.js> tooltip="connection.js" URL="src/persistence/connection.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/mesaRepository.js" [label=<mesaRepository.js> tooltip="mesaRepository.js" URL="src/persistence/mesaRepository.js" ] } }
+    "src/persistence/mesaRepository.js" -> "src/domain/mesa.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/pedidoRepository.js" [label=<pedidoRepository.js> tooltip="pedidoRepository.js" URL="src/persistence/pedidoRepository.js" ] } }
+    "src/persistence/pedidoRepository.js" -> "src/domain/pedido.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/reservaRepository.js" [label=<reservaRepository.js> tooltip="reservaRepository.js" URL="src/persistence/reservaRepository.js" ] } }
+    "src/persistence/reservaRepository.js" -> "src/domain/reservaMesa.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/usuarioRepository.js" [label=<usuarioRepository.js> tooltip="usuarioRepository.js" URL="src/persistence/usuarioRepository.js" ] } }
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/almuerzoController.js" [label=<almuerzoController.js> tooltip="almuerzoController.js" URL="src/presentation/almuerzoController.js" ] } }
+    "src/presentation/almuerzoController.js" -> "src/application/actualizarAlmuerzo.js"
+    "src/presentation/almuerzoController.js" -> "src/application/consultarAlmuerzo.js"
+    "src/presentation/almuerzoController.js" -> "src/application/registrarAlmuerzo.js"
+    "src/presentation/almuerzoController.js" -> "src/presentation/verificarToken.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/authController.js" [label=<authController.js> tooltip="authController.js" URL="src/presentation/authController.js" ] } }
+    "src/presentation/authController.js" -> "src/application/iniciarSesion.js"
+    "src/presentation/authController.js" -> "src/application/registrarEstudiante.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/mesaController.js" [label=<mesaController.js> tooltip="mesaController.js" URL="src/presentation/mesaController.js" ] } }
+    "src/presentation/mesaController.js" -> "src/application/consultarMesas.js"
+    "src/presentation/mesaController.js" -> "src/application/reservarMesa.js"
+    "src/presentation/mesaController.js" -> "src/presentation/verificarToken.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/pedidoController.js" [label=<pedidoController.js> tooltip="pedidoController.js" URL="src/presentation/pedidoController.js" ] } }
+    "src/presentation/pedidoController.js" -> "src/application/consultarPedido.js"
+    "src/presentation/pedidoController.js" -> "src/application/gestionarPedido.js"
+    "src/presentation/pedidoController.js" -> "src/application/registrarPedido.js"
+    "src/presentation/pedidoController.js" -> "src/presentation/verificarToken.js"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/verificarToken.js" [label=<verificarToken.js> tooltip="verificarToken.js" URL="src/presentation/verificarToken.js" ] } }
+    subgraph "cluster_src" {label="src" "src/server.js" [label=<server.js> tooltip="server.js" URL="src/server.js" ] }
+    "src/server.js" -> "src/app.js"
+    "src/server.js" -> "src/persistence/connection.js"
+}
